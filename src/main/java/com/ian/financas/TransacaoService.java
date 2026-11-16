@@ -9,30 +9,31 @@ import java.util.List;
 public class TransacaoService {
     private TransacaoRepository repository;
 
-    TransacaoService(TransacaoRepository repository){
+    TransacaoService(TransacaoRepository repository) {
         this.repository = repository;
     }
 
-    public List<Transacao> listaTransacoes() {
+    public List<Transacao> listarTodas() {
         List<Transacao> todas = repository.findAll();
         return todas;
     }
 
-    public void salvarTransacao(Transacao transacao){
-        BigDecimal valor =transacao.getValor();
+    public void salvar(Transacao transacao) {
+        BigDecimal valor = transacao.getValor();
         BigDecimal zero = new BigDecimal("0");
-        if (valor.compareTo(zero) < 0){
-            throw new IllegalArgumentException("VALOR MENOR QUE ZERO");
+        if (valor.compareTo(zero) < 0) {
+            throw new IllegalArgumentException("O valor da transação não pode ser negativo.");
         }
         repository.save(transacao);
     }
 
-    public void deletarTransacao(int id){
-        repository.deleteById(id);
+    public Transacao buscarPorId(int id) {
+        Transacao transacao = repository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Transação não encontrada. Id: " + id));
+        return transacao;
     }
 
-    public Transacao buscarporId(int id ){
-        Transacao transacao = repository.findById(id).orElseThrow(() -> new IllegalArgumentException("Id não encontrado"));
-        return transacao;
+    public void removerPorId(int id) {
+        repository.deleteById(id);
     }
 }
