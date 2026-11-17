@@ -1,5 +1,7 @@
-package com.ian.financas;
+package com.ian.financas.service;
 
+import com.ian.financas.model.Transacao;
+import com.ian.financas.repository.TransacaoRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;

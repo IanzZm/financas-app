@@ -1,5 +1,10 @@
 package com.ian.financas;
 
+import com.ian.financas.model.CategoriaTransacao;
+import com.ian.financas.model.TipoTransacao;
+import com.ian.financas.model.Transacao;
+import com.ian.financas.service.TransacaoService;
+import com.ian.financas.view.Visualizador;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

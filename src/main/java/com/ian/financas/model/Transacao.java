@@ -1,4 +1,4 @@
-package com.ian.financas;
+package com.ian.financas.model;
 
 import jakarta.persistence.*;
 

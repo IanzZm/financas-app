@@ -1,4 +1,6 @@
-package com.ian.financas;
+package com.ian.financas.view;
+
+import com.ian.financas.model.Transacao;
 
 import java.util.List;
 
