@@ -3,6 +3,7 @@ package com.ian.financas;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -10,6 +11,8 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+
+@Transactional
 @SpringBootTest
 class FinancasApplicationTests {
 
@@ -26,10 +29,13 @@ class FinancasApplicationTests {
         Visualizador.relatorio(todas);
     }
 
+
     @Test
     void deveSalvarTransacao() {
         Transacao transacao = new Transacao("Teste", new BigDecimal("1999.91"), TipoTransacao.DESPESA, LocalDate.now(), CategoriaTransacao.ALIMENTACAO);
         service.salvar(transacao);
+        int id = transacao.getId();
+        service.buscarPorId(id);
     }
 
     @Test
@@ -42,8 +48,11 @@ class FinancasApplicationTests {
 
     @Test
     void deveBuscarPorId() {
-        Transacao transacao = service.buscarPorId(30);
-        System.out.println(transacao);
+        Transacao transacao = new Transacao("Teste", new BigDecimal("1999.91"), TipoTransacao.DESPESA, LocalDate.now(), CategoriaTransacao.ALIMENTACAO);
+        service.salvar(transacao);
+        int id = transacao.getId();
+        Transacao busca = service.buscarPorId(id);
+        System.out.println(busca);
     }
 
     @Test
@@ -55,6 +64,13 @@ class FinancasApplicationTests {
 
     @Test
     void deveRemoverPorId() {
-        service.removerPorId(32);
+        Transacao transacao = new Transacao("Teste", new BigDecimal("1999.91"), TipoTransacao.DESPESA, LocalDate.now(), CategoriaTransacao.ALIMENTACAO);
+        service.salvar(transacao);
+        int id = transacao.getId();
+        service.removerPorId(id);
+        assertThrows(IllegalArgumentException.class, () ->{
+            service.buscarPorId(id);
+        });
+
     }
 }
