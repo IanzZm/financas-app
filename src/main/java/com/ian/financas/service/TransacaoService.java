@@ -38,4 +38,14 @@ public class TransacaoService {
     public void removerPorId(int id) {
         repository.deleteById(id);
     }
+
+    public void atualizarTransacao(int id, Transacao novaTransacao) {
+        Transacao transacao = buscarPorId(id);
+        transacao.setNome(novaTransacao.getNome());
+        transacao.setValor(novaTransacao.getValor());
+        transacao.setTipo(novaTransacao.getTipo());
+        transacao.setData(novaTransacao.getData());
+        transacao.setCategoria(novaTransacao.getCategoria());
+        salvar(transacao);
+    }
 }
