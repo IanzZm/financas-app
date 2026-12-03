@@ -1,5 +1,6 @@
 package com.ian.financas.service;
 
+import com.ian.financas.exception.TransacaoNaoEncontradaException;
 import com.ian.financas.model.Transacao;
 import com.ian.financas.repository.TransacaoRepository;
 import org.springframework.stereotype.Service;
@@ -31,7 +32,7 @@ public class TransacaoService {
 
     public Transacao buscarPorId(int id) {
         Transacao transacao = repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Transação não encontrada. Id: " + id));
+                .orElseThrow(() -> new TransacaoNaoEncontradaException("Transação não encontrada. Id: " + id));
         return transacao;
     }
 

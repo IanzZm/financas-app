@@ -1,5 +1,6 @@
 package com.ian.financas;
 
+import com.ian.financas.exception.TransacaoNaoEncontradaException;
 import com.ian.financas.model.CategoriaTransacao;
 import com.ian.financas.model.TipoTransacao;
 import com.ian.financas.model.Transacao;
@@ -62,7 +63,7 @@ class FinancasApplicationTests {
 
     @Test
     void naoDeveBuscarIdInexistente() {
-        assertThrows(IllegalArgumentException.class, () -> {
+        assertThrows(TransacaoNaoEncontradaException.class, () -> {
             service.buscarPorId(99999);
         });
     }
@@ -73,7 +74,7 @@ class FinancasApplicationTests {
         service.salvar(transacao);
         int id = transacao.getId();
         service.removerPorId(id);
-        assertThrows(IllegalArgumentException.class, () ->{
+        assertThrows(TransacaoNaoEncontradaException.class, () -> {
             service.buscarPorId(id);
         });
 
