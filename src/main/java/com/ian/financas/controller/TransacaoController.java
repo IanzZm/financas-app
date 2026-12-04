@@ -20,10 +20,17 @@ public class TransacaoController {
         return service.listarTodas();
     }
 
+    @GetMapping("/transacoes/{id}")
+    public Transacao buscarTransacao(@PathVariable int id){
+        Transacao transacao = service.buscarPorId(id);
+        return transacao;
+    }
+
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/transacoes")
-    public void salvarTransacao(@RequestBody Transacao transacao){
-        service.salvar(transacao);
+    public Transacao salvarTransacao(@RequestBody Transacao transacao){
+        transacao = service.salvar(transacao);
+        return transacao;
     }
 
     @PutMapping("/transacoes/{id}")

@@ -21,13 +21,14 @@ public class TransacaoService {
         return todas;
     }
 
-    public void salvar(Transacao transacao) {
+    public Transacao salvar(Transacao transacao) {
         BigDecimal valor = transacao.getValor();
         BigDecimal zero = new BigDecimal("0");
         if (valor.compareTo(zero) < 0) {
             throw new IllegalArgumentException("O valor da transação não pode ser negativo.");
         }
-        repository.save(transacao);
+
+        return repository.save(transacao);
     }
 
     public Transacao buscarPorId(int id) {
